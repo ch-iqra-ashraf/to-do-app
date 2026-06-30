@@ -17,6 +17,7 @@ const checkBoxFunc = (e) => {
     if (sibling && sibling.style) {
         sibling.style.textDecoration = "line-through";
         sibling.style.color = "grey";
+        saveTasks();
     }
 }
 const checkTaskExists = (taskText, container) => {
