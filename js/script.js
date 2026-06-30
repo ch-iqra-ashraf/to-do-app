@@ -1,9 +1,15 @@
 const displayTask = document.querySelector(".enterTask");
 const addBtn = document.querySelector(".addButton");
+const errorMsg = document.querySelector("#errorMsg");
+const taskList = document.getElementById('taskList');
 
+const saveTasks = () => {
+    localStorage.setItem('myTasks', taskList.innerHTML);
+};
 
 const deleteDivFunc = (e) => {
     e.target.parentElement.remove();
+    saveTasks();
 }
 
 const checkBoxFunc = (e) => {
@@ -13,11 +19,31 @@ const checkBoxFunc = (e) => {
         sibling.style.color = "grey";
     }
 }
+const checkTaskExists = (taskText, container) => {
+    const existingTasks = container.querySelectorAll('span');
+
+    for (let span of existingTasks) {
+        if (span.textContent.trim() === taskText.trim()) {
+            return true;
+        }
+    }
+    return false;
+};
 
 const addNewDivEleFunc = () => {
     let newTask = displayTask.value;
+    if (!newTask.trim()) {
+        return;
+    }
     const newDiv = document.createElement('div');
     const container = document.getElementById('taskList');
+
+    if (checkTaskExists(newTask, container)) {
+        errorMsg.classList.remove("hidden");
+        return;
+    } else {
+        errorMsg.classList.add("hidden");
+    }
     const deleButtonEle = document.createElement('button');
 
     deleButtonEle.className = "delete-btn self-end sm:self-auto px-3 py-1.5 text-xs sm:text-sm font-medium text-red-600 bg-red-50 hover:bg-red-600 hover:text-white rounded-lg transition-all duration-200 cursor-pointer active:scale-95 shadow-xs"
@@ -33,7 +59,6 @@ const addNewDivEleFunc = () => {
                             </span>
 
                     </div>
-                    
                 </div>`;
 
     newDiv.getElementsByTagName('div')[0].appendChild(deleButtonEle)
@@ -42,6 +67,8 @@ const addNewDivEleFunc = () => {
 
     const checkBoxBtn = newDiv.getElementsByTagName('input')[0];
     checkBoxBtn.addEventListener("click", checkBoxFunc);
+    displayTask.value = "";
+    saveTasks();
 }
 addBtn.addEventListener("click", addNewDivEleFunc);
 displayTask.addEventListener("keydown", (e) => {
@@ -50,4 +77,18 @@ displayTask.addEventListener("keydown", (e) => {
     }
 });
 
+const loadTasks = () => {
+    const saved = localStorage.getItem('myTasks');
+    if (saved) {
+        taskList.innerHTML = saved;
 
+        taskList.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', deleteDivFunc);
+        });
+        taskList.querySelectorAll('.checkBox').forEach(box => {
+            box.addEventListener('click', checkBoxFunc);
+        });
+    }
+};
+
+loadTasks();

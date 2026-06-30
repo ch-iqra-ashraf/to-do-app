@@ -9,7 +9,8 @@
 </head>
 
 <body class="bg-linear-to-tr from-[#3a2258] to-[#5c3d85] flex flex-col justify-center items-center min-h-screen p-4">
-   <div class="w-full max-w-xl bg-white/95 backdrop-blur-sm border border-white/20 rounded-2xl p-5 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col gap-6 sm:gap-8">
+    <div
+        class="w-full max-w-xl bg-white/95 backdrop-blur-sm border border-white/20 rounded-2xl p-5 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col gap-6 sm:gap-8">
 
 
         <!-- Header Section -->
@@ -21,7 +22,7 @@
             </p>
         </div>
 
-         <div class="w-full text-left bg-gray-50/50 p-4 sm:p-5 rounded-xl border border-gray-100">
+        <div class="w-full text-left bg-gray-50/50 p-4 sm:p-5 rounded-xl border border-gray-100">
             <h2 class="text-sm font-bold text-gray-700 mb-3 tracking-wide uppercase">Add New Task</h2>
             <div class="flex flex-col sm:flex-row gap-2 w-full">
                 <input type="text" placeholder="Enter task..."
@@ -31,10 +32,11 @@
                     + Add New Task
                 </button>
             </div>
+             <p id="errorMsg" class="text-red-500 text-sm mt-1 hidden">Task already exists. Enter a new task.</p>
         </div>
 
         <!-- Task List Section -->
-       <div class="w-full text-left">
+        <div class="w-full text-left">
             <h2 id="myTask" class="text-sm font-bold text-gray-700 mb-4 tracking-wide uppercase">My Tasks</h2>
 
             <div id="taskList" class="space-y-3 w-full">
